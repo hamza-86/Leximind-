@@ -13,6 +13,7 @@ from werkzeug.exceptions import RequestEntityTooLarge
 import requests
 import json
 import summarizer
+from dotenv import load_dotenv
 
 # -------- CONFIG ----------
 app = Flask(__name__)
@@ -20,7 +21,7 @@ app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 
 # API Key for the LLM. The system will provide it at runtime.
-API_KEY = "AIzaSyDKCUkKVN3dS4LnbsaWNK3cD4nf5GkjJV4"
+API_KEY = os.getenv("API_KEY") # ⬅️ Change this line
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent"
 
 # A simple dictionary to store document text for the current session.
