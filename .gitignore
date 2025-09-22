@@ -1,0 +1,15 @@
+# Virtual environment
+venv/
+
+# Python compiled files
+*.pyc
+__pycache__/
+
+# Large data and model files
+*.pkl
+*.csv
+*.ipynb
+
+# OS/system files
+.DS_Store
+Thumbs.db
